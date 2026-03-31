@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SKCT — Sri Krishna College of Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- GLOBAL BG CANVAS -->
+<canvas id="bgCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
+
+<!-- SCROLL PROGRESS -->
+<div id="scrollBar"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <canvas id="loaderCanvas"></canvas>
+  <div class="loader-content">
+    <div class="loader-logo-wrap">
+      <div class="loader-hexagon"></div>
+      <span class="loader-logo-text">SKCT</span>
+    </div>
+    <div class="loader-tagline">SRI KRISHNA COLLEGE OF TECHNOLOGY</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursorDot"></div>
+<div id="cursorRing"></div>
+<canvas id="trailCanvas"></canvas>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#hero" class="nav-brand">
+    <div class="brand-hex"><span>SK</span></div>
+    <div class="brand-text">
+      <span class="brand-name">SKCT</span>
+      <span class="brand-sub">EST. 1985</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero"        class="nl">Home</a></li>
+    <li><a href="#about"       class="nl">About</a></li>
+    <li><a href="#courses"     class="nl">Courses</a></li>
+    <li><a href="#departments" class="nl">Departments</a></li>
+    <li><a href="#campus3d"    class="nl">3D Campus</a></li>
+    <li><a href="#placements"  class="nl">Placements</a></li>
+    <li><a href="#gallery"     class="nl">Gallery</a></li>
+    <li><a href="#contact"     class="nl">Contact</a></li>
+    <li><a href="#contact" class="nav-apply magnetic">Apply Now</a></li>
+  </ul>
+  <button class="nav-burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO — CINEMATIC ENTRY
+═══════════════════════════════════════════ -->
+<section id="hero" class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-fog"></div>
+  <div class="hero-rays"></div>
+  <div class="hero-grid-floor"></div>
+
+  <div class="hero-center">
+    <div class="hero-badge" id="heroBadge">
+      <span class="badge-pulse"></span>
+      <span class="badge-txt">NAAC A Grade · Anna University Affiliated</span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="h1-line" id="hl0">Sri Krishna</span>
+      <span class="h1-line h1-glow" id="hl1">College of</span>
+      <span class="h1-line" id="hl2">Technology</span>
+    </h1>
+    <p class="hero-p" id="heroP">Empowering Innovation Through Engineering Excellence.<br>Shaping the world's next generation of engineers from Coimbatore.</p>
+    <div class="hero-btns" id="heroBtns">
+      <a href="#campus3d" class="hbtn hbtn-primary magnetic">
+        <span class="hbtn-glow"></span>
+        <span>🏗 Explore 3D Campus</span>
+      </a>
+      <a href="#courses" class="hbtn hbtn-ghost magnetic">
+        <span>📚 View Programs</span>
+      </a>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="hs"><span class="hs-n" data-val="12000">0</span><span class="hs-u">+</span><span class="hs-l">Students</span></div>
+      <div class="hs-div"></div>
+      <div class="hs"><span class="hs-n" data-val="450">0</span><span class="hs-u">+</span><span class="hs-l">Faculty</span></div>
+      <div class="hs-div"></div>
+      <div class="hs"><span class="hs-n" data-val="250">0</span><span class="hs-u">+</span><span class="hs-l">Recruiters</span></div>
+      <div class="hs-div"></div>
+      <div class="hs"><span class="hs-n" data-val="38">0</span><span class="hs-u">+</span><span class="hs-l">Years</span></div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-orb"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════ -->
+<section id="about" class="about sec">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-vis reveal-left">
+        <div class="about-orb-card" id="aboutTilt">
+          <div class="aoc-glow"></div>
+          <div class="aoc-body">
+            <div class="aoc-rings">
+              <div class="aoc-ring r1"></div>
+              <div class="aoc-ring r2"></div>
+              <div class="aoc-ring r3"></div>
+            </div>
+            <span class="aoc-icon">🏛️</span>
+            <h3>Sri Krishna College<br>of Technology</h3>
+            <p>Kovaipudur, Coimbatore</p>
+            <div class="aoc-chips">
+              <span>NAAC A</span><span>Autonomous</span><span>Anna Univ.</span>
+            </div>
+          </div>
+        </div>
+        <div class="fb fb1 float-el"><span>🏆</span><div><b>NAAC A Grade</b><small>Accredited</small></div></div>
+        <div class="fb fb2 float-el"><span>🎓</span><div><b>38+ Years</b><small>Excellence</small></div></div>
+        <div class="fb fb3 float-el"><span>🌍</span><div><b>15+ Countries</b><small>Global MoUs</small></div></div>
+      </div>
+      <div class="about-txt reveal-right">
+        <div class="sec-tag">About SKCT</div>
+        <h2 class="sec-h2">Engineering the<br><span class="neon-text">Future Since 1985</span></h2>
+        <p class="about-desc">Sri Krishna College of Technology is a premier autonomous engineering institution in Coimbatore, Tamil Nadu — affiliated with Anna University and accredited by NAAC with an 'A' Grade. For over 38 years, SKCT has been a powerhouse of academic excellence, innovation, and research-driven education.</p>
+        <div class="timeline">
+          <div class="tl reveal-up" style="--d:0ms"><div class="tl-dot"></div><span class="tl-yr">1985</span><div class="tl-body"><b>Foundation Year</b><p>Established in Coimbatore with a vision for quality engineering education.</p></div></div>
+          <div class="tl reveal-up" style="--d:100ms"><div class="tl-dot"></div><span class="tl-yr">2005</span><div class="tl-body"><b>Autonomous Status</b><p>Granted autonomy to design cutting-edge industry-aligned curriculum.</p></div></div>
+          <div class="tl reveal-up" style="--d:200ms"><div class="tl-dot"></div><span class="tl-yr">2015</span><div class="tl-body"><b>NAAC A Grade</b><p>Accredited with 'A' Grade recognizing excellence in education.</p></div></div>
+          <div class="tl reveal-up" style="--d:300ms"><div class="tl-dot"></div><span class="tl-yr">2023+</span><div class="tl-body"><b>Innovation Hub</b><p>AI Research Center, Startup Incubation, and global collaborations.</p></div></div>
+        </div>
+        <a href="#courses" class="hbtn hbtn-primary magnetic">Explore Programs →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     COURSES
+═══════════════════════════════════════════ -->
+<section id="courses" class="courses sec">
+  <div class="wrap">
+    <div class="sec-header reveal-up">
+      <div class="sec-tag">Programs Offered</div>
+      <h2 class="sec-h2">World-Class <span class="neon-text">Courses</span></h2>
+      <p class="sec-sub">Industry-aligned programs designed to build the engineers, innovators, and leaders of tomorrow.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="c-card tilt3d reveal-up" style="--d:0ms;--gc:#6c63ff">
+        <div class="cc-bg"></div>
+        <div class="cc-border-glow"></div>
+        <div class="cc-icon">🎓</div>
+        <div class="cc-badge">UG</div>
+        <h3>B.E / B.Tech</h3>
+        <p>4-year undergraduate engineering across 8 departments with industry-integrated curriculum and live projects.</p>
+        <div class="cc-meta"><span>⏱ 4 Years</span><span>🏛 8 Depts</span></div>
+        <div class="cc-cta">Explore →</div>
+      </div>
+      <div class="c-card tilt3d reveal-up" style="--d:100ms;--gc:#00d4ff">
+        <div class="cc-bg"></div>
+        <div class="cc-border-glow"></div>
+        <div class="cc-icon">🏆</div>
+        <div class="cc-badge">PG</div>
+        <h3>M.E / M.Tech</h3>
+        <p>2-year postgraduate engineering with advanced research focus, thesis work, and industry collaboration.</p>
+        <div class="cc-meta"><span>⏱ 2 Years</span><span>🔬 Research</span></div>
+        <div class="cc-cta">Explore →</div>
+      </div>
+      <div class="c-card tilt3d reveal-up" style="--d:200ms;--gc:#ff6b6b">
+        <div class="cc-bg"></div>
+        <div class="cc-border-glow"></div>
+        <div class="cc-icon">💼</div>
+        <div class="cc-badge">PG</div>
+        <h3>MBA</h3>
+        <p>2-year management program with industry-integrated curriculum, live case studies, and strong placement network.</p>
+        <div class="cc-meta"><span>⏱ 2 Years</span><span>📊 Industry</span></div>
+        <div class="cc-cta">Explore →</div>
+      </div>
+      <div class="c-card tilt3d reveal-up" style="--d:300ms;--gc:#ffd700">
+        <div class="cc-bg"></div>
+        <div class="cc-border-glow"></div>
+        <div class="cc-icon">🔬</div>
+        <div class="cc-badge">DOCTORAL</div>
+        <h3>Ph.D. Programs</h3>
+        <p>Full-time and part-time doctoral research with state-of-the-art labs and expert faculty mentorship.</p>
+        <div class="cc-meta"><span>⏱ 3–5 Years</span><span>🧪 Research</span></div>
+        <div class="cc-cta">Explore →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     DEPARTMENTS
+═══════════════════════════════════════════ -->
+<section id="departments" class="departments sec">
+  <div class="wrap">
+    <div class="sec-header reveal-up">
+      <div class="sec-tag">Academic Programs</div>
+      <h2 class="sec-h2">Our <span class="neon-text">Departments</span></h2>
+    </div>
+    <div class="dept-grid">
+      <div class="d-card reveal-up" style="--d:0ms"><div class="d-icon">💻</div><h3>Computer Science</h3><p>Algorithms, cloud computing, and software engineering.</p><span class="d-tag">CSE</span></div>
+      <div class="d-card reveal-up" style="--d:60ms"><div class="d-icon">🌐</div><h3>Information Technology</h3><p>Networking, cybersecurity, and enterprise systems.</p><span class="d-tag">IT</span></div>
+      <div class="d-card reveal-up" style="--d:120ms"><div class="d-icon">🤖</div><h3>AI & Data Science</h3><p>Deep learning, NLP, and big data analytics.</p><span class="d-tag">AIDS</span></div>
+      <div class="d-card reveal-up" style="--d:180ms"><div class="d-icon">📡</div><h3>Electronics & Comm.</h3><p>VLSI, embedded systems, and 5G communications.</p><span class="d-tag">ECE</span></div>
+      <div class="d-card reveal-up" style="--d:240ms"><div class="d-icon">⚡</div><h3>Electrical & Electronics</h3><p>Power systems, smart grids, and EV technology.</p><span class="d-tag">EEE</span></div>
+      <div class="d-card reveal-up" style="--d:300ms"><div class="d-icon">⚙️</div><h3>Mechanical Engg.</h3><p>Design, robotics, and CAD/CAM fabrication.</p><span class="d-tag">MECH</span></div>
+      <div class="d-card reveal-up" style="--d:360ms"><div class="d-icon">🏗️</div><h3>Civil Engineering</h3><p>Structural engineering and sustainable construction.</p><span class="d-tag">CIVIL</span></div>
+      <div class="d-card reveal-up" style="--d:420ms"><div class="d-icon">🔐</div><h3>Cyber Security</h3><p>Ethical hacking, cryptography, and digital forensics.</p><span class="d-tag">CS</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     3D CAMPUS
+═══════════════════════════════════════════ -->
+<section id="campus3d" class="campus3d sec">
+  <div class="wrap">
+    <div class="sec-header reveal-up">
+      <div class="sec-tag">Immersive Experience</div>
+      <h2 class="sec-h2">Interactive <span class="neon-text">3D Campus</span></h2>
+      <p class="sec-sub">Drag to orbit · Scroll to zoom · Hover buildings · Click for details · Toggle Day/Night</p>
+    </div>
+  </div>
+  <div class="campus-stage">
+    <canvas id="campusCanvas"></canvas>
+    <div class="campus-overlay">
+      <div class="c-hud-tl">
+        <div class="hud">SKCT CAMPUS · COIMBATORE</div>
+        <div class="hud">10.9026°N · 76.9122°E</div>
+      </div>
+      <div class="c-hud-tr">
+        <div class="hud" id="hudZoom">ZOOM: 100%</div>
+        <div class="hud" id="hudRot">ROT: 0°</div>
+        <div class="hud" id="hudMode">MODE: ORBIT</div>
+      </div>
+      <div class="c-controls">
+        <span>🖱 DRAG</span><span>🔍 SCROLL</span><span>👆 HOVER</span><span>🖱 CLICK</span>
+      </div>
+      <button class="dn-btn" id="dnBtn">☀️ Day</button>
+      <button class="cinematic-btn" id="cinematicBtn">🎬 Cinematic</button>
+    </div>
+    <div class="b-label" id="bLabel"></div>
+  </div>
+  <div class="wrap">
+    <div class="lm-row">
+      <div class="lm-chip" data-b="0">🏫 Main Block</div>
+      <div class="lm-chip" data-b="1">📚 Library</div>
+      <div class="lm-chip" data-b="2">🎭 Auditorium</div>
+      <div class="lm-chip" data-b="3">🔬 Labs</div>
+      <div class="lm-chip" data-b="4">⚽ Sports</div>
+      <div class="lm-chip" data-b="5">🏠 Hostel</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PLACEMENTS
+═══════════════════════════════════════════ -->
+<section id="placements" class="placements sec">
+  <div class="wrap">
+    <div class="sec-header reveal-up">
+      <div class="sec-tag">Career & Industry</div>
+      <h2 class="sec-h2">Placements at <span class="neon-text">SKCT</span></h2>
+    </div>
+    <div class="p-stats reveal-up">
+      <div class="ps"><div class="ps-n" data-val="95">0</div><div class="ps-u">%</div><div class="ps-l">Placement Rate</div></div>
+      <div class="ps"><div class="ps-n" data-val="28">0</div><div class="ps-u">LPA</div><div class="ps-l">Highest Package</div></div>
+      <div class="ps"><div class="ps-n" data-val="6">0</div><div class="ps-u">LPA</div><div class="ps-l">Average Package</div></div>
+      <div class="ps"><div class="ps-n" data-val="250">0</div><div class="ps-u">+</div><div class="ps-l">Companies</div></div>
+    </div>
+    <div class="marquee-wrap reveal-up">
+      <div class="marquee-fade-l"></div>
+      <div class="marquee-fade-r"></div>
+      <div class="marquee-track" id="mTrack">
+        <div class="co">🔵 Amazon</div><div class="co">🟠 Infosys</div><div class="co">🔵 Wipro</div>
+        <div class="co">🟢 Cognizant</div><div class="co">🔴 Zoho</div><div class="co">🟤 IBM</div>
+        <div class="co">🟡 Bosch</div><div class="co">🔵 TCS</div><div class="co">🟠 Capgemini</div>
+        <div class="co">🔵 Accenture</div><div class="co">🟤 HCL</div><div class="co">🟢 Mindtree</div>
+        <div class="co">🔵 Microsoft</div><div class="co">🔴 Google</div>
+        <div class="co">🔵 Amazon</div><div class="co">🟠 Infosys</div><div class="co">🔵 Wipro</div>
+        <div class="co">🟢 Cognizant</div><div class="co">🔴 Zoho</div><div class="co">🟤 IBM</div>
+        <div class="co">🟡 Bosch</div><div class="co">🔵 TCS</div><div class="co">🟠 Capgemini</div>
+        <div class="co">🔵 Accenture</div><div class="co">🟤 HCL</div><div class="co">🟢 Mindtree</div>
+        <div class="co">🔵 Microsoft</div><div class="co">🔴 Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GALLERY — COVERFLOW
+═══════════════════════════════════════════ -->
+<section id="gallery" class="gallery sec">
+  <div class="wrap">
+    <div class="sec-header reveal-up">
+      <div class="sec-tag">Visual Stories</div>
+      <h2 class="sec-h2">Photo <span class="neon-text">Gallery</span></h2>
+    </div>
+  </div>
+  <div class="coverflow-wrap">
+    <div class="coverflow" id="coverflow">
+      <div class="cf-item" data-i="0"><div class="cf-inner"><span class="cf-icon">🏛️</span><span class="cf-lbl">Main Campus</span></div></div>
+      <div class="cf-item" data-i="1"><div class="cf-inner"><span class="cf-icon">🔬</span><span class="cf-lbl">Research Labs</span></div></div>
+      <div class="cf-item" data-i="2"><div class="cf-inner"><span class="cf-icon">📚</span><span class="cf-lbl">Central Library</span></div></div>
+      <div class="cf-item" data-i="3"><div class="cf-inner"><span class="cf-icon">⚽</span><span class="cf-lbl">Sports Complex</span></div></div>
+      <div class="cf-item" data-i="4"><div class="cf-inner"><span class="cf-icon">🎭</span><span class="cf-lbl">Auditorium</span></div></div>
+      <div class="cf-item" data-i="5"><div class="cf-inner"><span class="cf-icon">🏠</span><span class="cf-lbl">Hostel</span></div></div>
+    </div>
+    <button class="cf-btn cf-prev" id="cfPrev">‹</button>
+    <button class="cf-btn cf-next" id="cfNext">›</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section class="testimonials sec">
+  <div class="wrap">
+    <div class="sec-header reveal-up">
+      <div class="sec-tag">Alumni Voices</div>
+      <h2 class="sec-h2">What Our <span class="neon-text">Students Say</span></h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal-up" style="--d:0ms">
+        <div class="t-stars">★★★★★</div>
+        <p>"SKCT gave me not just technical knowledge, but the confidence and real-world problem-solving skills to excel at Amazon. The placement team was phenomenal."</p>
+        <div class="t-author"><div class="t-av">AK</div><div><b>Aakash Kumar</b><span>SDE-II at Amazon · CSE 2023</span></div></div>
+      </div>
+      <div class="t-card reveal-up" style="--d:120ms">
+        <div class="t-stars">★★★★★</div>
+        <p>"The AI & Data Science program is exceptional. World-class professors, state-of-the-art labs, and an environment that pushed me to innovate beyond limits."</p>
+        <div class="t-author"><div class="t-av">PR</div><div><b>Priya Rajan</b><span>Data Scientist · AIDS 2022</span></div></div>
+      </div>
+      <div class="t-card reveal-up" style="--d:240ms">
+        <div class="t-stars">★★★★★</div>
+        <p>"The startup incubation center and hackathons at SKCT were my entrepreneurial launchpad. My startup secured ₹2Cr seed funding 6 months after graduation."</p>
+        <div class="t-author"><div class="t-av">VS</div><div><b>Vikram Sundaram</b><span>Founder, TechVenture · ECE 2021</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════ -->
+<section id="contact" class="contact sec">
+  <div class="wrap">
+    <div class="sec-header reveal-up">
+      <div class="sec-tag">Get In Touch</div>
+      <h2 class="sec-h2">Contact <span class="neon-text">SKCT</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="ci"><div class="ci-ico">📍</div><div><b>Address</b><p>Kovaipudur, Coimbatore, Tamil Nadu 641042</p></div></div>
+        <div class="ci"><div class="ci-ico">📞</div><div><b>Phone</b><p><a href="tel:+914222613700">+91 422 261 3700</a></p></div></div>
+        <div class="ci"><div class="ci-ico">✉️</div><div><b>Email</b><p><a href="mailto:info@skct.edu.in">info@skct.edu.in</a></p></div></div>
+        <div class="ci"><div class="ci-ico">🌐</div><div><b>Website</b><p><a href="https://www.skct.edu.in" target="_blank">www.skct.edu.in</a></p></div></div>
+        <div class="apply-glow-box">
+          <div class="agb-pulse"></div>
+          <span class="agb-open">🟢 APPLICATIONS OPEN</span>
+          <h4>Academic Year 2025–26</h4>
+          <p>Limited seats. Apply early to secure your spot.</p>
+        </div>
+      </div>
+      <form class="contact-form reveal-right" id="cForm">
+        <div class="cf-g"><label>Full Name</label><input type="text" placeholder="Your full name" required/></div>
+        <div class="cf-g"><label>Email</label><input type="email" placeholder="your@email.com" required/></div>
+        <div class="cf-g"><label>Subject</label><input type="text" placeholder="How can we help?"/></div>
+        <div class="cf-g"><label>Message</label><textarea rows="5" placeholder="Write your message..." required></textarea></div>
+        <button type="submit" class="hbtn hbtn-primary magnetic btn-full">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <div class="nav-brand" style="margin-bottom:1rem"><div class="brand-hex"><span>SK</span></div><div class="brand-text"><span class="brand-name">SKCT</span><span class="brand-sub">EST. 1985</span></div></div>
+        <p>Premier autonomous engineering institution in Coimbatore. NAAC 'A' Grade · Anna University Affiliated.</p>
+        <div class="f-socials"><a href="#" class="fsoc">📘</a><a href="#" class="fsoc">📸</a><a href="#" class="fsoc">🔗</a><a href="#" class="fsoc">▶️</a></div>
+      </div>
+      <div class="f-col"><h5>NAVIGATION</h5><ul><li><a href="#hero">Home</a></li><li><a href="#about">About</a></li><li><a href="#courses">Courses</a></li><li><a href="#departments">Departments</a></li><li><a href="#placements">Placements</a></li></ul></div>
+      <div class="f-col"><h5>PROGRAMS</h5><ul><li><a href="#courses">B.E / B.Tech</a></li><li><a href="#courses">M.E / M.Tech</a></li><li><a href="#courses">MBA</a></li><li><a href="#courses">Ph.D.</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+      <div class="f-col"><h5>CONTACT</h5><ul><li><a href="tel:+914222613700">+91 422 261 3700</a></li><li><a href="mailto:info@skct.edu.in">info@skct.edu.in</a></li><li><a href="#contact">Apply Now</a></li></ul><p class="f-addr">📍 Kovaipudur, Coimbatore<br>Tamil Nadu 641042</p></div>
+    </div>
+    <div class="footer-btm"><p>© 2025 Sri Krishna College of Technology. All rights reserved.</p><p>ENGINEERING EXCELLENCE · INNOVATION · IMPACT</p></div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lb"><button class="lb-x" id="lbX">✕</button><div class="lb-body" id="lbBody"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
